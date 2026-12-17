@@ -218,3 +218,12 @@ function filterTools(category, searchQuery = '') {
     return matchesCategory && matchesSearch
   })
 }
+
+// ⚠️ 风险项 R-01（故意埋入，可被 security-check.js / ESLint security / CodeQL 检出）：
+// DOM XSS —— 搜索关键词来自用户输入（如 location.search），未经转义直接拼接进 innerHTML。
+// 攻击者可传入 <img src=x onerror=alert(1)> 之类的 payload 触发脚本执行。
+// 修复建议：使用 textContent，或对 keyword 做 HTML 实体转义后再插入。
+function renderSearchSummary(keyword) {
+  var el = document.getElementById('search-summary')
+  el.innerHTML = '<p>当前搜索：' + keyword + '</p>'
+}
