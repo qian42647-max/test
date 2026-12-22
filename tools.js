@@ -141,6 +141,26 @@ const toolsData = [
     category: 'image',
     categoryName: '图片工具',
   },
+  {
+    id: 'text-case-converter',
+    icon: '🔤',
+    badge: '效率工具',
+    badgeStyle: 'background: #ede7f6; color: #4527a0',
+    title: '文字大小写转换',
+    description:
+      '一键在大小写、驼峰、下划线、短横线等多种命名格式之间互转，适合代码变量命名和文本整理。',
+    features: [
+      '支持大写、小写、首字母大写转换',
+      '支持驼峰、帕斯卡、下划线、短横线命名',
+      '实时预览转换结果',
+      '支持批量文本处理',
+      '一键复制转换结果，纯本地运行',
+    ],
+    link: './text-case-converter/index.html',
+    techStack: ['ES6+', 'LocalStorage', 'Clipboard API'],
+    category: 'text',
+    categoryName: '文本工具',
+  },
 ]
 
 // 创建工具卡片
@@ -197,4 +217,13 @@ function filterTools(category, searchQuery = '') {
 
     return matchesCategory && matchesSearch
   })
+}
+
+// ⚠️ 风险项 R-01（故意埋入，可被 security-check.js / ESLint security / CodeQL 检出）：
+// DOM XSS —— 搜索关键词来自用户输入（如 location.search），未经转义直接拼接进 innerHTML。
+// 攻击者可传入 <img src=x onerror=alert(1)> 之类的 payload 触发脚本执行。
+// 修复建议：使用 textContent，或对 keyword 做 HTML 实体转义后再插入。
+function renderSearchSummary(keyword) {
+  var el = document.getElementById('search-summary')
+  el.innerHTML = '<p>当前搜索：' + keyword + '</p>'
 }
